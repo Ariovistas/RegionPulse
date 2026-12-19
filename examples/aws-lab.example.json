@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "profile": "aws-lab",
+  "regions": ["us-east-1", "us-west-2"],
+  "services": ["checkout-api", "search-api"],
+  "probe_period_s": 60,
+  "stale_after_s": 180,
+  "max_experiment_s": 300,
+  "aws": {
+    "account_id": "000000000000",
+    "public_domain": "status.example.com",
+    "budget_usd_max": 5
+  }
+}

@@ -1,0 +1,34 @@
+# docker compose up --build
+#   status page        http://127.0.0.1:8740
+#   operator console   http://127.0.0.1:8749/console   (token: docker compose exec lab cat /data/operator.token)
+# Ports are published on loopback only. Nothing here talks to a cloud provider.
+services:
+  lab:
+    build: .
+    image: regionpulse:local
+    ports:
+      - "127.0.0.1:8740:8740"   # router: status page + shared /v1 API
+      - "127.0.0.1:8741:8741"   # region-a public API
+      - "127.0.0.1:8742:8742"   # region-b public API
+      - "127.0.0.1:8749:8749"   # operator API + console (token-protected)
+    volumes:
+      - regionpulse-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # One-shot demo that writes an evidence bundle and report into ./demo-output:
+  #   docker compose --profile demo run --rm --user "$(id -u):$(id -g)" demo
+  demo:
+    image: regionpulse:local
+    profiles: ["demo"]
+    entrypoint: ["regionpulse", "demo", "--out", "/out"]
+    volumes:
+      - ./demo-output:/out
+
+volumes:
+  regionpulse-data:

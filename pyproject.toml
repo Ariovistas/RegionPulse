@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regionpulse"
+version = "1.0.0"
+description = "Two-region status page and resilience lab with honest freshness, measured recovery and reproducible evidence"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+aws = ["boto3>=1.34"]
+screenshots = ["PyQt6>=6.6", "PyQt6-WebEngine>=6.6"]
+
+[project.scripts]
+regionpulse = "regionpulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"regionpulse" = ["openapi.json"]
+"regionpulse.web" = ["*.html", "*.js", "*.css", "*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: longer-running integration tests (loopback servers, benchmarks)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["demo-output", "observe-output", ".regionpulse"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+ignore = ["SIM108", "SIM105", "SIM115", "B905", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011", "C408"]

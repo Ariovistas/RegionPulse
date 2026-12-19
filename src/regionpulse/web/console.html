@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RegionPulse operator console</title>
+  <link rel="stylesheet" href="/static/console.css">
+</head>
+<body>
+  <header class="top">
+    <div><h1>RegionPulse <span class="tag">operator console</span></h1>
+      <p class="muted">Private admin API on loopback. Every fault is bounded and expires on its own.</p></div>
+    <form id="login" class="login" autocomplete="off">
+      <label for="token">Operator token</label>
+      <input id="token" type="password" spellcheck="false" placeholder="from .regionpulse/operator.token">
+      <button type="submit">Connect</button>
+    </form>
+  </header>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  <main id="app" hidden>
+    <section class="grid">
+      <article class="panel"><h2>Routing</h2><p class="big" id="answer">-</p><p class="muted small">Shared hostname currently answers with this region.</p></article>
+      <article class="panel"><h2>Active alerts</h2><p class="big" id="alert-count">-</p><ul id="alerts" class="list"></ul></article>
+      <article class="panel"><h2>Replication</h2><ul id="replication" class="list"></ul></article>
+    </section>
+    <section class="panel"><h2>Regions</h2>
+      <table id="regions"><thead><tr><th>Region</th><th>Router health</th><th>Store</th><th>Rows</th><th>Heartbeat ages</th><th>5xx (60s)</th><th>Conflicts</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section class="panel"><h2>Experiments</h2>
+      <form id="draft" class="row">
+        <label>Scenario <select id="scenario"></select></label>
+        <label>Region <select id="target"></select></label>
+        <label>Duration (s) <input id="duration" type="number" min="1" value="60" required></label>
+        <button type="submit">Draft</button>
+        <button type="button" id="clear" class="danger" title="Delete every fault flag directly">Clear all faults</button>
+      </form>
+      <p id="scenario-help" class="muted small"></p>
+      <table id="experiments"><thead><tr><th>Id</th><th>Scenario</th><th>Region</th><th>Duration</th><th>State</th><th>Expires</th><th>Action</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section class="grid two">
+      <article class="panel"><h2>Restore rehearsal</h2>
+        <p class="muted small">Backs up a region, restores into a new store and compares every expected event. Live readers are never switched.</p>
+        <div class="row"><select id="restore-region"></select><button type="button" id="restore">Run rehearsal</button></div>
+        <pre id="restore-out" class="out"></pre></article>
+      <article class="panel"><h2>Recent operator log</h2><ul id="logs" class="list mono"></ul>
+        <p class="small"><a href="/operator/v1/metrics" id="metrics-link">Prometheus metrics</a> (needs the token header)</p></article>
+    </section>
+  </main>
+  <script src="/static/console.js"></script>
+</body>
+</html>

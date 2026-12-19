@@ -1,0 +1,48 @@
+{
+  "schema": "rp-bench/1",
+  "days": 30,
+  "rows_loaded": 259200,
+  "rows_expected": 259200,
+  "load_seconds": 7.71,
+  "seconds_per_level": 5,
+  "request_mix": [
+    "/v1/status",
+    "/v1/services/checkout-api/history?region=region-a&limit=30",
+    "/v1/services/checkout-api/history?region=region-b&limit=30",
+    "/v1/services/search-api/history?region=region-a&limit=30",
+    "/v1/services/search-api/history?region=region-b&limit=30"
+  ],
+  "levels": [
+    {
+      "target_rps": 10,
+      "requests": 50,
+      "errors": 0,
+      "achieved_rps": 10.2,
+      "p50_ms": 2.148,
+      "p95_ms": 2.803,
+      "p99_ms": 4.697,
+      "mean_ms": 2.251
+    },
+    {
+      "target_rps": 25,
+      "requests": 125,
+      "errors": 0,
+      "achieved_rps": 25.2,
+      "p50_ms": 2.125,
+      "p95_ms": 2.625,
+      "p99_ms": 2.989,
+      "mean_ms": 2.126
+    },
+    {
+      "target_rps": 50,
+      "requests": 250,
+      "errors": 0,
+      "achieved_rps": 50.2,
+      "p50_ms": 2.105,
+      "p95_ms": 2.808,
+      "p99_ms": 3.504,
+      "mean_ms": 2.142
+    }
+  ],
+  "note": "loopback HTTP on this machine with SQLite; not an AWS measurement"
+}

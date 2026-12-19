@@ -1,0 +1,14 @@
+{
+  "_comment": "Fill in prices for your regions from the AWS pricing pages before using `regionpulse aws estimate`. Any null leaves the total unknown on purpose.",
+  "currency": "USD",
+  "source": null,
+  "as_of": null,
+  "lambda_requests_per_million": null,
+  "lambda_gb_second": null,
+  "http_api_requests_per_million": null,
+  "dynamodb_write_request_per_million": null,
+  "dynamodb_replicated_write_per_million": null,
+  "dynamodb_read_request_per_million": null,
+  "route53_health_check_month": null,
+  "scheduler_invocations_per_million": null
+}

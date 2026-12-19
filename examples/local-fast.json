@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "profile": "local",
+  "regions": ["region-a", "region-b"],
+  "services": ["checkout-api", "search-api"],
+  "probe_period_s": 5,
+  "stale_after_s": 15,
+  "future_skew_s": 5,
+  "probe_timeout_s": 2,
+  "observer_period_s": 1,
+  "observer_timeout_s": 1,
+  "health_check_period_s": 2,
+  "health_failure_threshold": 2,
+  "dns_answer_ttl_s": 4,
+  "sustained_successes": 3,
+  "max_experiment_s": 120,
+  "retention_days": 1,
+  "local_ports": {"router": 8740, "region-a": 8741, "region-b": 8742, "synthetic": 8743, "admin": 8749}
+}

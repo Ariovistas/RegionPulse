@@ -1,0 +1,11 @@
+{
+  "primary_region": "us-east-1",
+  "secondary_region": "us-west-2",
+  "account_id": "000000000000",
+  "public_domain": "status.example.com",
+  "hosted_zone_name": "example.com",
+  "services": ["checkout-api", "search-api"],
+  "budget_usd_max": 5,
+  "budget_alert_email": "alerts@example.com",
+  "manifest_digest": "sha256:replace-with-output-of-regionpulse-aws-tfvars"
+}

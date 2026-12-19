@@ -1,0 +1,97 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: node --test tests/web/*.test.js
+
+  demo:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Simulated two-region scenario with a signed evidence bundle
+        run: |
+          python -c "print('ci-test-only-key-not-a-secret-0001')" > ci-test.key
+          regionpulse demo --out demo-output --sign-key-file ci-test.key
+          regionpulse bundle verify --bundle demo-output/bundle --key-file ci-test.key
+      - run: regionpulse trials --count 40 --seed 7 --out demo-output/trials
+      - run: regionpulse iac check --dir infra
+      - run: regionpulse aws tfvars --out demo-output/terraform.tfvars.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-bundle
+          path: demo-output/
+          retention-days: 14
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+        working-directory: infra
+      - run: terraform init -backend=false -input=false
+        working-directory: infra
+      - run: terraform validate
+        working-directory: infra
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t regionpulse:ci .
+      - name: Start the lab and wait for the healthcheck
+        run: |
+          docker run -d --name rp -p 127.0.0.1:8740:8740 regionpulse:ci \
+            local up --manifest examples/local-live.json --data-dir /data --seed-days 1 --bind 0.0.0.0
+          for i in $(seq 1 40); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' rp)
+            [ "$status" = healthy ] && break
+            sleep 3
+          done
+          docker logs rp | tail -20
+          test "$status" = healthy
+          curl -fsS http://127.0.0.1:8740/v1/status | head -c 400
+      - if: always()
+        run: docker rm -f rp

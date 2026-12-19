@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RegionPulse status</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>RegionPulse</h1>
+      <p class="muted">Synthetic services observed independently from two regions</p></div></div>
+    <nav aria-label="Views"><a href="#/" id="nav-overview">Overview</a></nav>
+  </header>
+  <main id="main">
+    <section id="banner" class="banner loading" aria-labelledby="banner-text">
+      <div><h2 id="banner-text">Loading status</h2><p id="banner-detail"></p></div>
+      <dl class="meta">
+        <dt>Last successful fetch</dt><dd id="fetched">never</dd>
+        <dt>Served by</dt><dd id="region">-</dd>
+      </dl>
+      <button id="retry" type="button">Refresh now</button>
+    </section>
+    <div id="announce" class="visually-hidden" aria-live="polite"></div>
+    <section id="overview" aria-labelledby="svc-h">
+      <div class="section-head"><h2 id="svc-h">Services</h2>
+        <p class="muted legend"><span class="sw up"></span>up <span class="sw down"></span>failed <span class="sw gap"></span>no observation</p></div>
+      <ul id="services" class="cards"></ul>
+    </section>
+    <section id="detail" hidden aria-labelledby="detail-h">
+      <p><a href="#/">&larr; All services</a></p>
+      <h2 id="detail-h">Service</h2>
+      <div id="detail-body"></div>
+    </section>
+    <section aria-labelledby="inc-h"><h2 id="inc-h">Incident notices</h2><div id="incidents"></div></section>
+  </main>
+  <footer class="muted">Local lab with synthetic data. Status comes from <code>/v1/status</code>; history from
+    <code>/v1/services/{id}/history</code>. <a href="/v1/openapi.json">API description</a></footer>
+  <script src="/static/status-model.js"></script>
+  <script src="/static/history-model.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
